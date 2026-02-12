@@ -3,7 +3,7 @@ import { z } from "zod";
 import { calculateQuizScore } from "@/src/services/core/analyzer";
 
 const BodySchema = z.object({
-  answers: z.record(z.union([z.string(), z.number(), z.boolean(), z.null()])),
+  answers: z.record(z.string(), z.union([z.string(), z.number(), z.boolean(), z.null()])),
 });
 
 export async function POST(req: Request) {

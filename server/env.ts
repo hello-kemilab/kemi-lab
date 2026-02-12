@@ -16,6 +16,9 @@ const ServerEnvSchema = z.object({
   NEXT_PUBLIC_SUPABASE_ANON_KEY: z.string().min(1).optional(),
   // Server-only (secret):
   SUPABASE_SERVICE_ROLE_KEY: z.string().min(1).optional(),
+
+  // Amazon Associates
+  AMAZON_AFFILIATE_TAG: z.string().optional(),
 });
 
 export type ServerEnv = z.infer<typeof ServerEnvSchema>;

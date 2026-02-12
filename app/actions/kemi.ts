@@ -17,7 +17,7 @@ export async function analyzeIngredientsAction(input: unknown) {
 }
 
 const QuizScoreInputSchema = z.object({
-  answers: z.record(z.union([z.string(), z.number(), z.boolean(), z.null()])),
+  answers: z.record(z.string(), z.union([z.string(), z.number(), z.boolean(), z.null()])),
 });
 
 export async function calculateSkinQuizScoreAction(input: unknown) {

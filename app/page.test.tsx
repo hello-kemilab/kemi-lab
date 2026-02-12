@@ -3,38 +3,27 @@ import { render, screen } from "@testing-library/react";
 import Home from "./page";
 
 describe("Home", () => {
-  it("renders the heading", () => {
+  it("renders the slogan heading", () => {
     render(<Home />);
     expect(
       screen.getByRole("heading", {
-        name: /to get started, edit the page\.tsx file\./i,
+        name: /don't guess, calculate/i,
       })
     ).toBeInTheDocument();
   });
 
-  it("renders the Next.js logo", () => {
+  it("renders all four feature cards", () => {
     render(<Home />);
-    expect(screen.getByAltText("Next.js logo")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /chemi-check/i })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /barrier score/i })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /layering guide/i })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /kemi recipes/i })).toBeInTheDocument();
   });
 
-  it("renders the Deploy Now link", () => {
+  it("renders the CTA link to chemi-check", () => {
     render(<Home />);
-    const deployLink = screen.getByRole("link", { name: /deploy now/i });
-    expect(deployLink).toBeInTheDocument();
-    expect(deployLink).toHaveAttribute("target", "_blank");
-    expect(deployLink).toHaveAttribute("rel", "noopener noreferrer");
-  });
-
-  it("renders the Documentation link", () => {
-    render(<Home />);
-    const docsLink = screen.getByRole("link", { name: /documentation/i });
-    expect(docsLink).toBeInTheDocument();
-    expect(docsLink).toHaveAttribute("target", "_blank");
-  });
-
-  it("renders the Templates and Learning links", () => {
-    render(<Home />);
-    expect(screen.getByRole("link", { name: /templates/i })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /learning/i })).toBeInTheDocument();
+    const cta = screen.getByRole("link", { name: /성분 궁합 확인하기/i });
+    expect(cta).toBeInTheDocument();
+    expect(cta).toHaveAttribute("href", "/chemi-check");
   });
 });
